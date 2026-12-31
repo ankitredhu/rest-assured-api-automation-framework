@@ -1,3 +1,4 @@
+
 package com.example.auth;
 
 import static io.restassured.RestAssured.given;
@@ -14,18 +15,27 @@ public class AuthManager {
             "https://dummyjson.com";
 
     private static String accessToken;
+    private static long tokenExpiryTime;
 
     public static synchronized String getToken() {
 
-        if (accessToken != null) {
+        // Reuse token if it is still valid
+        if (accessToken != null &&
+                System.currentTimeMillis() < tokenExpiryTime) {
+
             return accessToken;
         }
 
+        // Prepare authentication credentials
         Map<String, Object> credentials = new HashMap<>();
         credentials.put("username", "emilys");
         credentials.put("password", "emilyspass");
         credentials.put("expiresInMins", 30);
 
+        // Record request start time
+        long requestStartTime = System.currentTimeMillis();
+
+        // Execute authentication request
         Response response = given()
                 .baseUri(AUTH_BASE_URI)
                 .contentType(ContentType.JSON)
@@ -37,11 +47,42 @@ public class AuthManager {
                 .extract()
                 .response();
 
-        accessToken = response.jsonPath().getString("accessToken");
+        // Extract token and expiry duration
+        String newToken =
+                response.jsonPath().getString("accessToken");
 
-        if (accessToken == null || accessToken.isBlank()) {
-            throw new RuntimeException("Authentication token was not generated");
+        int actualExpiryMins =
+                response.jsonPath().getInt("expiresInMins");
+
+        // Validate authentication response
+        if (newToken == null || newToken.isBlank()) {
+            throw new RuntimeException(
+                    "Authentication token was not generated");
         }
+
+        if (actualExpiryMins <= 0) {
+            throw new RuntimeException(
+                    "Invalid token expiry duration");
+        }
+
+        // Refresh two minutes before expiry,
+        // or earlier for short-lived tokens
+        long validityMillis =
+                actualExpiryMins * 60 * 1000L;
+
+        long refreshBufferMillis = 2 * 60 * 1000L;
+
+        long buffer = Math.min(
+                refreshBufferMillis,
+                validityMillis / 10
+        );
+
+        // Update cached token and expiry
+        accessToken = newToken;
+
+        tokenExpiryTime = requestStartTime
+                + validityMillis
+                - buffer;
 
         return accessToken;
     }

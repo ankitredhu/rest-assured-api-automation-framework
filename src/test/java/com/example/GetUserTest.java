@@ -43,6 +43,21 @@ public class GetUserTest extends BaseTest{
     }
 
     @Test
+public void verifyAuthenticatedUser() {
+
+    UserApi userApi = new UserApi(requestSpec, responseSpec);
+
+    Response response = userApi.getAuthenticatedUser();
+
+    assertEquals(response.statusCode(), 200);
+
+    assertEquals(
+        response.jsonPath().getString("username"),
+        "emilys"
+    );
+}
+
+    @Test
     public void createUser() {
         Map<String, Object> requestBody = new HashMap<>();
 
