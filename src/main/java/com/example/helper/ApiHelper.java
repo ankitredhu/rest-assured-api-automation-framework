@@ -21,109 +21,66 @@ public class ApiHelper {
         this.responseSpec = responseSpec;
     }
 
-    public Response get(String endpoint) {
+    private RequestSpecification getRequest(boolean authenticated) {
 
-        return given()
-                .spec(requestSpec)
-                .when()
-                .get(endpoint)
-                .then()
-                .spec(responseSpec)
-                .extract()
-                .response();
+    RequestSpecification request = given()
+            .spec(requestSpec);
+
+    if (authenticated) {
+        request.auth().oauth2(AuthManager.getToken());
     }
 
-    public Response post(String endpoint, Object requestBody) {
+    return request;
+}
 
-        return given()
-                .spec(requestSpec)
-                .body(requestBody)
-                .when()
-                .post(endpoint)
-                .then()
-                .spec(responseSpec)
-                .extract()
-                .response();
-    }
+    
+public Response get(String endpoint, boolean authenticated) {
 
-    public Response put(String endpoint, Object requestBody) {
-
-        return given()
-                .spec(requestSpec)
-                .body(requestBody)
-                .when()
-                .put(endpoint)
-                .then()
-                .spec(responseSpec)
-                .extract()
-                .response();
-    }
-
-    public Response delete(String endpoint) {
-
-        return given()
-                .spec(requestSpec)
-                .when()
-                .delete(endpoint)
-                .then()
-                .spec(responseSpec)
-                .extract()
-                .response();
-    }
-
-    public Response getAuthenticated(String endpoint) {
-
-    return given()
-            .spec(requestSpec)
-            .auth()
-            .oauth2(AuthManager.getToken())
+    return getRequest(authenticated)
             .when()
             .get(endpoint)
             .then()
             .spec(responseSpec)
             .extract()
             .response();
-    }
+}
 
-    public Response postAuthenticated(String endpoint, Object requestBody) {
-        return given()
-        .spec(requestSpec)
-        .body(requestBody)
-        .auth()
-        .oauth2(AuthManager.getToken())
-        .when()
-        .post(endpoint)
-        .then()
-        .spec(responseSpec)
-        .extract()
-        .response();
-    }
+public Response post(String endpoint, Object requestBody,
+                     boolean authenticated) {
 
-    public Response putAuthenticated(String endpoint, Object requestBody) {
-        return given()
-        .spec(requestSpec)
-        .body(requestBody)
-        .auth()
-        .oauth2(AuthManager.getToken())
-        .when()
-        .put(endpoint)
-        .then()
-        .spec(responseSpec)
-        .extract()
-        .response();
-    }
+    return getRequest(authenticated)
+            .body(requestBody)
+            .when()
+            .post(endpoint)
+            .then()
+            .spec(responseSpec)
+            .extract()
+            .response();
+}
 
-    public Response deleteAuthenticated(String endpoint) {
-        return given()
-        .spec(requestSpec)
-        .auth()
-        .oauth2(AuthManager.getToken())
-        .when()
-        .delete(endpoint)
-        .then()
-        .spec(responseSpec)
-        .extract()
-        .response();
-    }
+public Response put(String endpoint, Object requestBody,
+                    boolean authenticated) {
+
+    return getRequest(authenticated)
+            .body(requestBody)
+            .when()
+            .put(endpoint)
+            .then()
+            .spec(responseSpec)
+            .extract()
+            .response();
+}
+
+public Response delete(String endpoint, boolean authenticated) {
+
+    return getRequest(authenticated)
+            .when()
+            .delete(endpoint)
+            .then()
+            .spec(responseSpec)
+            .extract()
+            .response();
+}
+
 
 }
