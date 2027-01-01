@@ -80,7 +80,50 @@ public class ApiHelper {
             .when()
             .get(endpoint)
             .then()
+            .spec(responseSpec)
             .extract()
             .response();
     }
+
+    public Response postAuthenticated(String endpoint, Object requestBody) {
+        return given()
+        .spec(requestSpec)
+        .body(requestBody)
+        .auth()
+        .oauth2(AuthManager.getToken())
+        .when()
+        .post(endpoint)
+        .then()
+        .spec(responseSpec)
+        .extract()
+        .response();
+    }
+
+    public Response putAuthenticated(String endpoint, Object requestBody) {
+        return given()
+        .spec(requestSpec)
+        .body(requestBody)
+        .auth()
+        .oauth2(AuthManager.getToken())
+        .when()
+        .put(endpoint)
+        .then()
+        .spec(responseSpec)
+        .extract()
+        .response();
+    }
+
+    public Response deleteAuthenticated(String endpoint) {
+        return given()
+        .spec(requestSpec)
+        .auth()
+        .oauth2(AuthManager.getToken())
+        .when()
+        .delete(endpoint)
+        .then()
+        .spec(responseSpec)
+        .extract()
+        .response();
+    }
+
 }
