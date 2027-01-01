@@ -21,22 +21,22 @@ public class UserApi {
     }
 
     public Response getUser(int userId) {
-        return apiHelper.get(USERS_ENDPOINT + "/" + userId);
+        return apiHelper.get(USERS_ENDPOINT + "/" + userId, false);
     }
 
     public Response createUser(CreateUserRequest request) {
-        return apiHelper.post(USERS_ENDPOINT, request);
+        return apiHelper.post(USERS_ENDPOINT, request, false);
     }
 
     public Response updateUser(int userId, CreateUserRequest request) {
-        return apiHelper.put(USERS_ENDPOINT + "/" + userId, request);
+        return apiHelper.put(USERS_ENDPOINT + "/" + userId, request, false);
     }
 
     public Response deleteUser(int userId) {
-        return apiHelper.delete(USERS_ENDPOINT + "/" + userId);
+        return apiHelper.delete(USERS_ENDPOINT + "/" + userId, false);
     }
 
     public Response getAuthenticatedUser() {
-    return apiHelper.getAuthenticated("/auth/me");
+        return apiHelper.get("/auth/me", true);
     }
 }
