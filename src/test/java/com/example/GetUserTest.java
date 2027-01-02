@@ -1,58 +1,55 @@
 package com.example;
 
+import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 import com.example.userapi.UserApi;
 import io.restassured.response.Response;
 
 import static org.testng.Assert.*;
 
-public class GetUserTest extends BaseTest{
+public class GetUserTest extends BaseTest {
 
-    @Test
-    public void getPublicUserDetails() {
+        private UserApi publicUserApi;
+        private UserApi authenticatedUserApi;
 
-        int userId = 1;
+        @BeforeClass
+        public void initializeApis() {
 
-       UserApi userApi = new UserApi(
-        requestSpec,
-        responseSpec
-);
+                publicUserApi = new UserApi(requestSpec, responseSpec);
 
-        Response response = userApi.getUser(userId);
+                authenticatedUserApi = new UserApi(dummyJsonSpec, responseSpec);
+        }
 
-        assertEquals(response.statusCode(), 200);
+        @Test
+        public void getPublicUserDetails() {
 
-        assertEquals(
-                response.jsonPath().getInt("id"),
-                userId
-        );
+                int userId = 1;
 
-        assertEquals(
-                response.jsonPath().getString("username"),
-                "Bret"
-        );
+                Response response = publicUserApi.getUser(userId);
 
-    }
+                assertEquals(response.statusCode(), 200);
 
-    @Test
-    public void getAuthenticatedUserDetails() {
+                assertEquals(
+                                response.jsonPath().getInt("id"),
+                                userId);
 
-        UserApi userApi = new UserApi(
-        dummyJsonSpec,
-        responseSpec
-);
+                assertEquals(
+                                response.jsonPath().getString("username"),
+                                "Bret");
 
-        Response response = userApi.getAuthenticatedUser();
+        }
 
-        assertEquals(response.statusCode(), 200);
+        @Test
+        public void getAuthenticatedUserDetails() {
 
-        assertEquals(
-        response.jsonPath().getString("username"),
-        "emilys"
-);
+                Response response = authenticatedUserApi.getAuthenticatedUser();
 
+                assertEquals(response.statusCode(), 200);
 
+                assertEquals(
+                                response.jsonPath().getString("username"),
+                                "emilys");
 
-    }
+        }
 
 }
