@@ -1,19 +1,9 @@
 package com.example;
 
 import org.testng.annotations.Test;
-
-import com.example.model.CreateUserRequest;
-import com.example.model.CreateUserResponse;
 import com.example.userapi.UserApi;
-
-import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 
-import static io.restassured.RestAssured.*;
-import static org.hamcrest.Matchers.*;
-
-import java.util.HashMap;
-import java.util.Map;
 import static org.testng.Assert.*;
 
 public class GetUserTest extends BaseTest{
@@ -25,7 +15,6 @@ public class GetUserTest extends BaseTest{
 
        UserApi userApi = new UserApi(
         requestSpec,
-        dummyJsonSpec,
         responseSpec
 );
 
@@ -49,7 +38,6 @@ public class GetUserTest extends BaseTest{
     public void getAuthenticatedUserDetails() {
 
         UserApi userApi = new UserApi(
-        requestSpec,
         dummyJsonSpec,
         responseSpec
 );

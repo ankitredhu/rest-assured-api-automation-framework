@@ -11,23 +11,20 @@ import io.restassured.specification.ResponseSpecification;
 public class ApiHelper {
 
     private final RequestSpecification requestSpec;
-    private final RequestSpecification dummyJsonSpec;
     private final ResponseSpecification responseSpec;
 
     public ApiHelper(
             RequestSpecification requestSpec,
-            RequestSpecification dummyJsonSpec,
             ResponseSpecification responseSpec) {
 
         this.requestSpec = requestSpec;
-        this.dummyJsonSpec = dummyJsonSpec;
         this.responseSpec = responseSpec;
     }
 
     private RequestSpecification getRequest(boolean authenticated) {
 
         RequestSpecification request = given()
-                .spec(authenticated ? dummyJsonSpec : requestSpec);
+                .spec(requestSpec);
 
         if (authenticated) {
             request.auth().oauth2(AuthManager.getToken());

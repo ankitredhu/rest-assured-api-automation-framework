@@ -15,12 +15,10 @@ public class UserApi {
 
     public UserApi(
             RequestSpecification requestSpec,
-            RequestSpecification dummyJsonSpec,
             ResponseSpecification responseSpec) {
 
         this.apiHelper = new ApiHelper(
                 requestSpec,
-                dummyJsonSpec,
                 responseSpec);
     }
 
