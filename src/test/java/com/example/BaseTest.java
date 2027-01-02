@@ -11,6 +11,7 @@ import io.restassured.specification.ResponseSpecification;
 public class BaseTest {
 
     protected RequestSpecification requestSpec;
+    protected RequestSpecification dummyJsonSpec;
     protected ResponseSpecification responseSpec;
 
     @BeforeClass
@@ -18,6 +19,12 @@ public class BaseTest {
 
         requestSpec = new RequestSpecBuilder()
                 .setBaseUri("https://jsonplaceholder.typicode.com")
+                .setContentType(ContentType.JSON)
+                .setAccept(ContentType.JSON)
+                .build();
+
+        dummyJsonSpec = new RequestSpecBuilder()
+                .setBaseUri("https://dummyjson.com")
                 .setContentType(ContentType.JSON)
                 .setAccept(ContentType.JSON)
                 .build();

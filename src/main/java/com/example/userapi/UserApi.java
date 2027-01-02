@@ -15,9 +15,13 @@ public class UserApi {
 
     public UserApi(
             RequestSpecification requestSpec,
+            RequestSpecification dummyJsonSpec,
             ResponseSpecification responseSpec) {
 
-        this.apiHelper = new ApiHelper(requestSpec, responseSpec);
+        this.apiHelper = new ApiHelper(
+                requestSpec,
+                dummyJsonSpec,
+                responseSpec);
     }
 
     public Response getUser(int userId) {
@@ -39,4 +43,5 @@ public class UserApi {
     public Response getAuthenticatedUser() {
         return apiHelper.get("/auth/me", true);
     }
+
 }
