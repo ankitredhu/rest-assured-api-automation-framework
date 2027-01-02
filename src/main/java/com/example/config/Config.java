@@ -1,5 +1,6 @@
 package com.example.config;
 
+import java.util.Locale;
 import java.util.Properties;
 import java.io.InputStream;
 
@@ -18,13 +19,13 @@ public class Config {
         if (env == null || env.isBlank()) {
             throw new IllegalArgumentException(
                     "Environment is required. Use -Denv=dev or -Denv=qa");
-        } else if (!SUPPORTED_ENVS.contains(env)) {
+        } else if (!SUPPORTED_ENVS.contains(env.trim().toLowerCase(Locale.ROOT))) {
             throw new IllegalArgumentException(
                     "Unsupported environment: " + env
                             + ". Supported environments: " + SUPPORTED_ENVS);
         }
 
-        String fileName = "config-" + env + ".properties";
+        String fileName = "config-" + env.trim().toLowerCase(Locale.ROOT) + ".properties";
         try (InputStream input = Config.class.getClassLoader()
                 .getResourceAsStream(fileName)) {
 
